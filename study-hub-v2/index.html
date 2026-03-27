@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyHub — Free Study Resource Centre</title>
+  <meta name="description" content="Access free study materials in PDF, HTML and DOCX formats. Maths, Science, Coding and more.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand"><div class="nav-logo">📚</div>Study<span>Hub</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">🏠 Home</a></li>
+      <li><a href="subjects.html">📚 Subjects</a></li>
+      <li><a href="downloads.html">⬇ Downloads</a></li>
+      <li><a href="updates.html">🔔 Updates</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="globalSearch" class="search-input" placeholder="Search materials…" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="auth-badge" style="display:none">
+        <span class="dot"></span><span>Logged in</span>
+        <button data-logout style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:.8rem;padding:0 4px">Sign out</button>
+      </div>
+      <button class="dark-toggle icon-btn" title="Toggle dark mode">🌙</button>
+      <button class="icon-btn" id="menuToggle">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container">
+    <span class="hero-pill">📚 Free Study Resources</span>
+    <h1>Learn Smarter<br>with <em>StudyHub</em></h1>
+    <p class="hero-sub">Access notes, guides and exercises as PDF, HTML or DOCX. Click any material to read it online instantly.</p>
+    <div class="hero-ctas">
+      <a href="subjects.html" class="btn btn-primary btn-lg">📖 Browse Subjects</a>
+      <a href="downloads.html" class="btn btn-ghost btn-lg">⬇ All Downloads</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="hstat-num" id="stMat">—</span><span class="hstat-lbl">Materials</span></div>
+      <div><span class="hstat-num" id="stSubj">—</span><span class="hstat-lbl">Subjects</span></div>
+      <div><span class="hstat-num" id="stDl">—</span><span class="hstat-lbl">Downloads</span></div>
+      <div><span class="hstat-num" id="stNew">—</span><span class="hstat-lbl">New this week</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUBJECTS ───────────────────────────────────────────────────────────── -->
+<section class="section" style="padding-top:60px">
+  <div class="container">
+    <div class="sec-title">
+      <div class="sec-title-row">
+        <h2>Browse Subjects</h2>
+        <a href="subjects.html" class="view-all">View all →</a>
+      </div>
+      <p>Click a subject to see all its materials.</p>
+    </div>
+    <div class="grid-3" id="subjGrid"></div>
+  </div>
+</section>
+
+<!-- ── RECENTLY ADDED ─────────────────────────────────────────────────────── -->
+<section class="section" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="sec-title">
+      <div class="sec-title-row">
+        <h2>Recently Added</h2>
+        <a href="updates.html" class="view-all">See all →</a>
+      </div>
+      <p>Click any card to read it online.</p>
+    </div>
+    <div class="mat-grid" id="recentGrid"></div>
+  </div>
+</section>
+
+<!-- ── ANNOUNCEMENTS ──────────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="sec-title">
+      <div class="sec-title-row"><h2>Announcements</h2><a href="updates.html" class="view-all">All →</a></div>
+    </div>
+    <div class="ann-grid" id="annGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div><div class="footer-brand">Study<span>Hub</span></div><p style="font-size:.78rem;margin-top:5px">Free study resources for everyone.</p></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a><a href="subjects.html">Subjects</a>
+        <a href="downloads.html">Downloads</a><a href="updates.html">Updates</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2025 StudyHub · Free forever · Hosted on Netlify</p>
+  </div>
+</footer>
+<button id="scrollTop" aria-label="Scroll to top">↑</button>
+
+<script src="js/content.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  requireAuth();
+
+  const all  = getAllMaterials();
+  const totDl = all.reduce((s,m) => s + getDownloadCount(m.id, m.downloads), 0);
+  document.getElementById("stMat").textContent  = all.length;
+  document.getElementById("stSubj").textContent = SUBJECTS.length;
+  document.getElementById("stDl").textContent   = totDl.toLocaleString("en-IN");
+  document.getElementById("stNew").textContent  = all.filter(m => isNew(m.uploadDate)).length;
+
+  // Subjects
+  document.getElementById("subjGrid").innerHTML = SUBJECTS.map((s, i) => `
+    <a class="subj-card animate-in" href="subjects/${s.id}.html" style="--sc:${s.color};--delay:${i*70}ms">
+      <span class="sc-icon">${s.icon}</span>
+      <div class="sc-name">${s.name}</div>
+      <div class="sc-desc">${s.description}</div>
+      <div class="sc-foot"><span class="sc-count">${s.materials.length} materials</span><span>→</span></div>
+    </a>`).join("");
+
+  // Recent (newest 4)
+  const recent = [...all].sort((a,b) => new Date(b.uploadDate)-new Date(a.uploadDate)).slice(0,4);
+  document.getElementById("recentGrid").innerHTML = recent.map((m,i) => renderMaterialCard(m, i*70)).join("");
+
+  // Announcements
+  document.getElementById("annGrid").innerHTML = ANNOUNCEMENTS.slice(0,4).map((a,i) => renderAnnCard(a, i*60)).join("");
+
+  setTimeout(initAnims, 80);
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML & CSS Crash Course — StudyHub</title>
+  <style>
+    :root { --accent: #f59e0b; --accent-dark: #d97706; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f0f1a; color: #e2e8f0; line-height: 1.7; }
+    .wrapper { max-width: 820px; margin: 0 auto; padding: 40px 24px 80px; }
+    a.back-btn {
+      display: inline-block; margin-bottom: 28px;
+      background: var(--accent); color: #1a0f00; text-decoration: none;
+      padding: 8px 18px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;
+    }
+    header { border-bottom: 3px solid var(--accent); padding-bottom: 24px; margin-bottom: 40px; }
+    .eyebrow { font-family: monospace; font-size: 0.78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+    h1 { font-size: 2rem; color: #fff; }
+    .meta { margin-top: 10px; font-size: 0.82rem; color: #94a3b8; }
+    h2 { font-size: 1.3rem; margin: 40px 0 14px; color: var(--accent); border-left: 4px solid var(--accent); padding-left: 14px; }
+    h3 { font-size: 1rem; margin: 20px 0 8px; color: #c7d2fe; }
+    p { margin-bottom: 14px; color: #cbd5e1; }
+    pre {
+      background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+      padding: 18px 20px; overflow-x: auto; margin: 16px 0;
+      font-family: 'Courier New', monospace; font-size: 0.88rem;
+      line-height: 1.6; color: #e2e8f0;
+    }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 0.88rem; color: var(--accent); }
+    .tip { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+    .tip::before { content: "💡 "; }
+    ul, ol { padding-left: 24px; margin-bottom: 14px; }
+    li { margin-bottom: 6px; color: #cbd5e1; }
+    .preview { background: #fff; border-radius: 8px; padding: 20px; margin: 16px 0; }
+    .preview p { color: #333; }
+    .keyword { color: #93c5fd; }
+    .string { color: #86efac; }
+    .prop { color: #f9a8d4; }
+    .value { color: #fca5a5; }
+    .comment { color: #64748b; font-style: italic; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <a href="javascript:history.back()" class="back-btn">← Back to Coding</a>
+
+  <header>
+    <div class="eyebrow">Coding · Web Development</div>
+    <h1>HTML & CSS Crash Course</h1>
+    <div class="meta">Uploaded: March 19, 2025 &nbsp;·&nbsp; Level: Beginner &nbsp;·&nbsp; StudyHub</div>
+  </header>
+
+  <h2>1. What is HTML?</h2>
+  <p>HTML (HyperText Markup Language) is the structure of every webpage. It uses <strong>tags</strong> to define headings, paragraphs, links, images, and more.</p>
+
+  <pre><span class="comment">&lt;!-- Basic HTML document structure --&gt;</span>
+<span class="keyword">&lt;!DOCTYPE html&gt;</span>
+<span class="keyword">&lt;html&gt;</span>
+  <span class="keyword">&lt;head&gt;</span>
+    <span class="keyword">&lt;title&gt;</span>My Page<span class="keyword">&lt;/title&gt;</span>
+  <span class="keyword">&lt;/head&gt;</span>
+  <span class="keyword">&lt;body&gt;</span>
+    <span class="keyword">&lt;h1&gt;</span>Hello World!<span class="keyword">&lt;/h1&gt;</span>
+    <span class="keyword">&lt;p&gt;</span>This is a paragraph.<span class="keyword">&lt;/p&gt;</span>
+  <span class="keyword">&lt;/body&gt;</span>
+<span class="keyword">&lt;/html&gt;</span></pre>
+
+  <h3>Common HTML Tags</h3>
+  <ul>
+    <li><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> — Headings (h1 is largest)</li>
+    <li><code>&lt;p&gt;</code> — Paragraph</li>
+    <li><code>&lt;a href="..."&gt;</code> — Hyperlink</li>
+    <li><code>&lt;img src="..." alt="..."&gt;</code> — Image</li>
+    <li><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code> — Lists</li>
+    <li><code>&lt;div&gt;</code>, <code>&lt;span&gt;</code> — Containers</li>
+    <li><code>&lt;button&gt;</code> — Clickable button</li>
+    <li><code>&lt;input&gt;</code>, <code>&lt;form&gt;</code> — Forms</li>
+  </ul>
+
+  <h2>2. What is CSS?</h2>
+  <p>CSS (Cascading Style Sheets) controls how your HTML looks — colors, fonts, spacing, and layout.</p>
+
+  <pre><span class="comment">/* Select elements and apply styles */</span>
+<span class="keyword">body</span> {
+  <span class="prop">font-family</span>: <span class="string">sans-serif</span>;
+  <span class="prop">background</span>: <span class="value">#f8f8f8</span>;
+  <span class="prop">margin</span>: <span class="value">0</span>;
+}
+
+<span class="keyword">h1</span> {
+  <span class="prop">color</span>: <span class="value">#6366f1</span>;
+  <span class="prop">font-size</span>: <span class="value">2rem</span>;
+}
+
+<span class="keyword">.card</span> {
+  <span class="prop">background</span>: <span class="value">white</span>;
+  <span class="prop">padding</span>: <span class="value">24px</span>;
+  <span class="prop">border-radius</span>: <span class="value">12px</span>;
+  <span class="prop">box-shadow</span>: <span class="value">0 2px 12px rgba(0,0,0,0.08)</span>;
+}</pre>
+
+  <h3>Ways to Apply CSS</h3>
+  <ol>
+    <li><strong>Inline:</strong> <code>&lt;p style="color:red;"&gt;</code></li>
+    <li><strong>Internal:</strong> Inside a <code>&lt;style&gt;</code> tag in <code>&lt;head&gt;</code></li>
+    <li><strong>External (best):</strong> Separate <code>style.css</code> file linked with <code>&lt;link rel="stylesheet"&gt;</code></li>
+  </ol>
+
+  <h2>3. The Box Model</h2>
+  <p>Every HTML element is a box with four layers:</p>
+  <pre><span class="comment">/* From inside out: */</span>
+content → padding → border → margin</pre>
+  <pre><span class="keyword">.box</span> {
+  <span class="prop">width</span>: <span class="value">200px</span>;
+  <span class="prop">padding</span>: <span class="value">16px</span>;      <span class="comment">/* inside spacing */</span>
+  <span class="prop">border</span>: <span class="value">2px solid #333</span>; <span class="comment">/* outline */</span>
+  <span class="prop">margin</span>: <span class="value">24px</span>;       <span class="comment">/* outside spacing */</span>
+}</pre>
+
+  <div class="tip">Use <code>box-sizing: border-box</code> so padding and border are included in the element's width.</div>
+
+  <h2>4. Flexbox Layout</h2>
+  <p>Flexbox makes it easy to align and distribute items in a row or column.</p>
+  <pre><span class="keyword">.container</span> {
+  <span class="prop">display</span>: <span class="value">flex</span>;
+  <span class="prop">justify-content</span>: <span class="value">space-between</span>; <span class="comment">/* horizontal alignment */</span>
+  <span class="prop">align-items</span>: <span class="value">center</span>;           <span class="comment">/* vertical alignment */</span>
+  <span class="prop">gap</span>: <span class="value">16px</span>;
+}</pre>
+
+  <h2>5. Responsive Design</h2>
+  <p>Use media queries to adapt your layout to different screen sizes.</p>
+  <pre><span class="comment">/* Mobile first */</span>
+<span class="keyword">.grid</span> {
+  <span class="prop">display</span>: <span class="value">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="value">1fr</span>; <span class="comment">/* 1 column on mobile */</span>
+}
+
+<span class="keyword">@media (min-width: 768px)</span> {
+  <span class="keyword">.grid</span> {
+    <span class="prop">grid-template-columns</span>: <span class="value">repeat(3, 1fr)</span>; <span class="comment">/* 3 cols on desktop */</span>
+  }
+}</pre>
+
+  <h2>6. Your First Complete Webpage</h2>
+  <pre><span class="keyword">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;</span>
+  <span class="keyword">&lt;title&gt;</span>My Site<span class="keyword">&lt;/title&gt;</span>
+  <span class="keyword">&lt;style&gt;</span>
+    <span class="keyword">body</span> { <span class="prop">font-family</span>: <span class="string">sans-serif</span>; <span class="prop">margin</span>: <span class="value">0</span>; <span class="prop">background</span>: <span class="value">#f5f5f5</span>; }
+    <span class="keyword">nav</span> { <span class="prop">background</span>: <span class="value">#6366f1</span>; <span class="prop">padding</span>: <span class="value">16px 24px</span>; <span class="prop">color</span>: <span class="value">white</span>; }
+    <span class="keyword">main</span> { <span class="prop">max-width</span>: <span class="value">800px</span>; <span class="prop">margin</span>: <span class="value">40px auto</span>; <span class="prop">padding</span>: <span class="value">0 24px</span>; }
+    <span class="keyword">h1</span> { <span class="prop">color</span>: <span class="value">#333</span>; }
+  <span class="keyword">&lt;/style&gt;</span>
+<span class="keyword">&lt;/head&gt;
+&lt;body&gt;</span>
+  <span class="keyword">&lt;nav&gt;</span>My Website<span class="keyword">&lt;/nav&gt;</span>
+  <span class="keyword">&lt;main&gt;</span>
+    <span class="keyword">&lt;h1&gt;</span>Welcome!<span class="keyword">&lt;/h1&gt;</span>
+    <span class="keyword">&lt;p&gt;</span>I built this with HTML and CSS!<span class="keyword">&lt;/p&gt;</span>
+  <span class="keyword">&lt;/main&gt;</span>
+<span class="keyword">&lt;/body&gt;
+&lt;/html&gt;</span></pre>
+
+  <hr style="margin:48px 0;border-color:#334155;">
+  <p style="font-size:0.82rem;color:#64748b;text-align:center;">StudyHub · Coding · HTML & CSS Crash Course · Free Study Resource</p>
+</div>
+</body>
+</html>

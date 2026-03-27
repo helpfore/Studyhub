@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — StudyHub</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="login-box">
+    <div class="login-logo">📚</div>
+    <h2>Welcome to StudyHub</h2>
+    <p>Enter your password to access study materials.</p>
+
+    <div class="login-err" id="loginErr">❌ Incorrect password. Please try again.</div>
+
+    <div class="field">
+      <label for="pwd">Password</label>
+      <input type="password" id="pwd" placeholder="Enter password…" autofocus autocomplete="current-password">
+    </div>
+
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px" onclick="doLogin()">
+      🔓 Access Study Materials
+    </button>
+
+    <p class="login-hint" id="hint"></p>
+
+    <div style="margin-top:24px;display:flex;justify-content:center;">
+      <button class="dark-toggle icon-btn" title="Toggle dark mode">🌙</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/content.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  if (isAuthenticated()) location.href = "index.html";
+  document.getElementById("hint").textContent = SITE_CONFIG.passwordHint;
+
+  function doLogin() {
+    const inp = document.getElementById("pwd");
+    const err = document.getElementById("loginErr");
+    if (!inp.value.trim()) { inp.focus(); return; }
+
+    if (attemptLogin(inp.value.trim())) {
+      const redir = sessionStorage.getItem("redirect_after_login") || "index.html";
+      sessionStorage.removeItem("redirect_after_login");
+      location.href = redir;
+    } else {
+      err.classList.add("show");
+      inp.value = "";
+      inp.focus();
+      inp.style.animation = "none";
+      setTimeout(() => inp.style.animation = "shake .4s ease", 10);
+    }
+  }
+
+  document.getElementById("pwd").addEventListener("keydown", e => {
+    if (e.key === "Enter") doLogin();
+  });
+</script>
+<style>
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)}
+  }
+</style>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subjects — StudyHub</title>
+  <meta name="description" content="All subjects available on StudyHub.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand"><div class="nav-logo">📚</div>Study<span>Hub</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="subjects.html" class="active">📚 Subjects</a></li>
+      <li><a href="downloads.html">⬇ Downloads</a></li>
+      <li><a href="updates.html">🔔 Updates</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap"><span class="search-icon">🔍</span>
+        <input type="search" id="globalSearch" class="search-input" placeholder="Search…" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="auth-badge" style="display:none"><span class="dot"></span><span>Logged in</span>
+        <button data-logout style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:.8rem;padding:0 4px">Sign out</button>
+      </div>
+      <button class="dark-toggle icon-btn">🌙</button>
+      <button class="icon-btn" id="menuToggle">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-hdr">
+    <span class="page-hdr-eye">Study Materials</span>
+    <h1>All Subjects</h1>
+    <p>Choose a subject to view and open its materials online.</p>
+  </div>
+</div>
+
+<main class="container">
+  <div class="stats-row" id="statsRow"></div>
+
+  <!-- Subject grid -->
+  <div class="sec-title">
+    <div class="sec-title-row"><h2>Subjects</h2></div>
+  </div>
+  <div class="grid-3" id="subjGrid" style="margin-bottom:56px"></div>
+
+  <div class="divider"></div>
+
+  <!-- All materials with filter -->
+  <div class="sec-title">
+    <div class="sec-title-row"><h2>All Materials</h2></div>
+    <p>Click any card to open and read it online.</p>
+  </div>
+
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+  </div>
+
+  <div style="margin-bottom:20px">
+    <div class="search-wrap" style="width:100%;max-width:380px">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="pageSearch" class="search-input" placeholder="Filter on this page…" style="border-radius:9px">
+    </div>
+  </div>
+
+  <div class="mat-grid" id="matGrid"></div>
+  <div class="empty" id="emptyState" style="display:none"><span class="empty-icon">🔍</span><p>No results. Try a different filter.</p></div>
+</main>
+
+<footer><div class="container">
+  <div class="footer-inner">
+    <div class="footer-brand">Study<span>Hub</span></div>
+    <div class="footer-links"><a href="index.html">Home</a><a href="subjects.html">Subjects</a><a href="downloads.html">Downloads</a></div>
+  </div>
+  <p class="footer-copy">© 2025 StudyHub</p>
+</div></footer>
+<button id="scrollTop">↑</button>
+
+<script src="js/content.js"></script><script src="js/auth.js"></script><script src="js/main.js"></script>
+<script>
+  requireAuth();
+  const all = getAllMaterials();
+  const totDl = all.reduce((s,m) => s + getDownloadCount(m.id, m.downloads), 0);
+
+  document.getElementById("statsRow").innerHTML = `
+    <div class="stat-box"><span class="stat-num">${SUBJECTS.length}</span><span class="stat-lbl">Subjects</span></div>
+    <div class="stat-box"><span class="stat-num">${all.length}</span><span class="stat-lbl">Materials</span></div>
+    <div class="stat-box"><span class="stat-num">${totDl.toLocaleString("en-IN")}</span><span class="stat-lbl">Downloads</span></div>
+    <div class="stat-box"><span class="stat-num">${all.filter(m=>isNew(m.uploadDate)).length}</span><span class="stat-lbl">New this week</span></div>`;
+
+  document.getElementById("subjGrid").innerHTML = SUBJECTS.map((s,i) => `
+    <a class="subj-card animate-in" href="subjects/${s.id}.html" style="--sc:${s.color};--delay:${i*70}ms">
+      <span class="sc-icon">${s.icon}</span>
+      <div class="sc-name">${s.name}</div>
+      <div class="sc-desc">${s.description}</div>
+      <div class="sc-foot"><span class="sc-count">${s.materials.length} materials</span><span>→</span></div>
+    </a>`).join("");
+
+  // Filters
+  const fb = document.getElementById("filterBar");
+  SUBJECTS.forEach(s => {
+    const b = document.createElement("button");
+    b.className = "filter-btn"; b.textContent = `${s.icon} ${s.name}`;
+    b.onclick = () => setFilter(`s:${s.id}`, b);
+    fb.appendChild(b);
+  });
+  ["pdf","html","docx"].forEach(t => {
+    const b = document.createElement("button");
+    b.className = "filter-btn"; b.textContent = `${getTypeIcon(t)} ${t.toUpperCase()}`;
+    b.onclick = () => setFilter(`t:${t}`, b);
+    fb.appendChild(b);
+  });
+
+  let curFilter = "all", curSearch = "";
+  function setFilter(f, btn) {
+    curFilter = f;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  }
+  document.getElementById("pageSearch").addEventListener("input", debounce(e => { curSearch = e.target.value; render(); }, 180));
+
+  function render() {
+    let list = all;
+    if (curFilter !== "all") {
+      const [k,v] = curFilter.split(":");
+      list = list.filter(m => k==="s" ? m.subjectId===v : m.type===v);
+    }
+    if (curSearch) {
+      const q = curSearch.toLowerCase();
+      list = list.filter(m => [m.title,m.description,m.subjectName,...(m.tags||[])].join(" ").toLowerCase().includes(q));
+    }
+    const g = document.getElementById("matGrid");
+    const e = document.getElementById("emptyState");
+    if (!list.length) { g.innerHTML = ""; e.style.display = "block"; }
+    else { e.style.display = "none"; g.innerHTML = list.map((m,i) => renderMaterialCard(m, i*50)).join(""); setTimeout(initAnims,60); }
+  }
+  render();
+  setTimeout(initAnims, 80);
+</script>
+</body>
+</html>

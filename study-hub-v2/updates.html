@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Updates — StudyHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand"><div class="nav-logo">📚</div>Study<span>Hub</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="subjects.html">📚 Subjects</a></li>
+      <li><a href="downloads.html">⬇ Downloads</a></li>
+      <li><a href="updates.html" class="active">🔔 Updates</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap"><span class="search-icon">🔍</span>
+        <input type="search" id="globalSearch" class="search-input" placeholder="Search…" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="auth-badge" style="display:none"><span class="dot"></span><span>Logged in</span>
+        <button data-logout style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:.8rem;padding:0 4px">Sign out</button>
+      </div>
+      <button class="dark-toggle icon-btn">🌙</button>
+      <button class="icon-btn" id="menuToggle">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-hdr">
+    <span class="page-hdr-eye">What's New</span>
+    <h1>Updates & Announcements</h1>
+    <p>Latest materials, changes, and notices.</p>
+  </div>
+</div>
+
+<main class="container">
+  <div class="sec-title"><div class="sec-title-row"><h2>New This Week ✨</h2></div><p>Materials added in the last 7 days.</p></div>
+  <div class="mat-grid" id="newGrid" style="margin-bottom:52px"></div>
+  <div id="noNew" style="display:none;margin-bottom:48px">
+    <div class="info-banner"><span>📅</span><span>No new materials this week. Check back soon!</span></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-title"><div class="sec-title-row"><h2>Announcements</h2></div></div>
+  <div class="filter-bar" id="annFilter">
+    <button class="filter-btn active" onclick="filterAnn('all',this)">All</button>
+    <button class="filter-btn" onclick="filterAnn('new',this)">✨ New</button>
+    <button class="filter-btn" onclick="filterAnn('update',this)">🔄 Updated</button>
+    <button class="filter-btn" onclick="filterAnn('important',this)">⚠️ Important</button>
+  </div>
+  <div class="ann-grid" id="annGrid" style="margin-bottom:52px"></div>
+
+  <div class="divider"></div>
+
+  <div class="sec-title"><div class="sec-title-row"><h2>Upload History</h2></div><p>All materials sorted by upload date.</p></div>
+  <div style="border:1px solid var(--border);border-radius:var(--r);overflow:hidden">
+    <table class="dl-table"><thead>
+      <tr><th>Material</th><th>Subject</th><th>Type</th><th>Uploaded</th></tr>
+    </thead><tbody id="histBody"></tbody></table>
+  </div>
+</main>
+
+<footer><div class="container">
+  <div class="footer-inner"><div class="footer-brand">Study<span>Hub</span></div>
+  <div class="footer-links"><a href="index.html">Home</a><a href="subjects.html">Subjects</a><a href="downloads.html">Downloads</a></div></div>
+  <p class="footer-copy">© 2025 StudyHub</p>
+</div></footer>
+<button id="scrollTop">↑</button>
+
+<script src="js/content.js"></script><script src="js/auth.js"></script><script src="js/main.js"></script>
+<script>
+  requireAuth();
+  const all = getAllMaterials();
+
+  // New materials
+  const newMats = [...all].filter(m => isNew(m.uploadDate)).sort((a,b) => new Date(b.uploadDate)-new Date(a.uploadDate));
+  if (newMats.length) {
+    document.getElementById("newGrid").innerHTML = newMats.map((m,i) => renderMaterialCard(m, i*70)).join("");
+  } else {
+    document.getElementById("newGrid").style.display="none";
+    document.getElementById("noNew").style.display="block";
+  }
+
+  // Announcements
+  let curAnn = "all";
+  function filterAnn(t, btn) {
+    curAnn = t;
+    document.querySelectorAll("#annFilter .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active"); renderAnn();
+  }
+  window.filterAnn = filterAnn;
+  function renderAnn() {
+    const list = curAnn==="all" ? ANNOUNCEMENTS : ANNOUNCEMENTS.filter(a => a.type===curAnn);
+    document.getElementById("annGrid").innerHTML = list.map((a,i) => renderAnnCard(a, i*60)).join("");
+    setTimeout(initAnims, 60);
+  }
+  renderAnn();
+
+  // History table
+  const sorted = [...all].sort((a,b) => new Date(b.uploadDate)-new Date(a.uploadDate));
+  document.getElementById("histBody").innerHTML = sorted.map(m => {
+    const nb = isNew(m.uploadDate) ? '<span class="badge-new" style="font-size:.62rem;padding:1px 6px;margin-left:5px">NEW</span>' : "";
+    return `<tr onclick="location.href='viewer.html?id=${m.id}'" style="cursor:pointer">
+      <td><div class="dt-name">${getTypeIcon(m.type)} ${escapeHtml(m.title)}${nb}</div><div class="dt-hint">${m.size}</div></td>
+      <td><a href="subjects/${m.subjectId}.html" onclick="event.stopPropagation()" style="color:${m.subjectColor};font-weight:600;font-size:.83rem">${m.subjectName}</a></td>
+      <td><span class="badge ${getTypeBadgeClass(m.type)}">${m.type.toUpperCase()}</span></td>
+      <td style="font-family:var(--mono);font-size:.76rem;color:var(--muted);white-space:nowrap">${formatDate(m.uploadDate)}</td>
+    </tr>`;
+  }).join("");
+  setTimeout(initAnims, 80);
+</script>
+</body>
+</html>

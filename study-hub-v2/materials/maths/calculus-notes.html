@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculus Notes — StudyHub</title>
+  <style>
+    :root { --accent: #6366f1; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Georgia', serif; background: #fafafa; color: #1a1a2e; line-height: 1.7; }
+    .wrapper { max-width: 780px; margin: 0 auto; padding: 40px 24px 80px; }
+    header { border-bottom: 3px solid var(--accent); padding-bottom: 24px; margin-bottom: 40px; }
+    .eyebrow { font-family: monospace; font-size: 0.78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+    h1 { font-size: 2.2rem; color: #1a1a2e; line-height: 1.2; }
+    .meta { margin-top: 12px; font-size: 0.85rem; color: #666; font-family: sans-serif; }
+    h2 { font-size: 1.4rem; margin: 40px 0 16px; color: var(--accent); border-left: 4px solid var(--accent); padding-left: 16px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 10px; color: #1a1a2e; }
+    p { margin-bottom: 16px; color: #333; }
+    .formula {
+      background: #f0f0ff; border: 1px solid #c7c7ff;
+      border-radius: 8px; padding: 16px 20px; margin: 16px 0;
+      font-family: 'Courier New', monospace; font-size: 1rem;
+      color: #2d2d8e; overflow-x: auto;
+    }
+    .example {
+      background: #fff8f0; border: 1px solid #ffd0a0;
+      border-radius: 8px; padding: 16px 20px; margin: 20px 0;
+    }
+    .example-title { font-weight: bold; color: #c06000; margin-bottom: 8px; font-family: sans-serif; font-size: 0.88rem; }
+    ul, ol { padding-left: 24px; margin-bottom: 16px; }
+    li { margin-bottom: 6px; color: #333; }
+    .tip {
+      background: #f0fff4; border: 1px solid #9ae6b4; border-radius: 8px;
+      padding: 14px 18px; margin: 16px 0;
+    }
+    .tip::before { content: "💡 Tip: "; font-weight: bold; color: #276749; }
+    a { color: var(--accent); }
+    .back-btn {
+      display: inline-block; margin-bottom: 32px;
+      background: var(--accent); color: white; text-decoration: none;
+      padding: 8px 18px; border-radius: 6px; font-family: sans-serif; font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <a href="javascript:history.back()" class="back-btn">← Back to Maths</a>
+
+  <header>
+    <div class="eyebrow">Mathematics · Calculus</div>
+    <h1>Calculus Notes: Limits, Derivatives & Integrals</h1>
+    <div class="meta">Uploaded: March 22, 2025 &nbsp;·&nbsp; Level: Beginner to Intermediate &nbsp;·&nbsp; StudyHub</div>
+  </header>
+
+  <!-- SECTION 1: LIMITS -->
+  <h2>1. Limits</h2>
+  <p>A <strong>limit</strong> describes the value that a function approaches as the input approaches a specific value. Limits are the foundation of calculus — they allow us to work with instantaneous rates and infinite processes.</p>
+
+  <div class="formula">lim (x → a) f(x) = L</div>
+
+  <p>This reads: "The limit of f(x) as x approaches a equals L."</p>
+
+  <h3>Key Rules of Limits</h3>
+  <ul>
+    <li><strong>Sum rule:</strong> lim [f(x) + g(x)] = lim f(x) + lim g(x)</li>
+    <li><strong>Product rule:</strong> lim [f(x) · g(x)] = lim f(x) · lim g(x)</li>
+    <li><strong>L'Hôpital's Rule:</strong> If limit gives 0/0 or ∞/∞, differentiate numerator and denominator</li>
+  </ul>
+
+  <div class="example">
+    <div class="example-title">📝 Example 1</div>
+    <p>Find: lim (x → 2) of (x² - 4) / (x - 2)</p>
+    <p>Factor: (x-2)(x+2) / (x-2) = x + 2</p>
+    <p>Therefore: lim = 2 + 2 = <strong>4</strong></p>
+  </div>
+
+  <!-- SECTION 2: DERIVATIVES -->
+  <h2>2. Derivatives</h2>
+  <p>The <strong>derivative</strong> measures the instantaneous rate of change of a function. Geometrically, it represents the slope of the tangent line at a point.</p>
+
+  <div class="formula">f'(x) = lim (h → 0) [f(x + h) - f(x)] / h</div>
+
+  <h3>Differentiation Rules</h3>
+  <ul>
+    <li><strong>Power Rule:</strong> d/dx [xⁿ] = n·xⁿ⁻¹</li>
+    <li><strong>Product Rule:</strong> d/dx [f·g] = f'g + fg'</li>
+    <li><strong>Quotient Rule:</strong> d/dx [f/g] = (f'g - fg') / g²</li>
+    <li><strong>Chain Rule:</strong> d/dx [f(g(x))] = f'(g(x)) · g'(x)</li>
+  </ul>
+
+  <div class="example">
+    <div class="example-title">📝 Example 2 — Power Rule</div>
+    <p>Find the derivative of f(x) = 3x⁴ + 2x² - 5</p>
+    <p>f'(x) = 3·4x³ + 2·2x - 0</p>
+    <p>f'(x) = <strong>12x³ + 4x</strong></p>
+  </div>
+
+  <div class="tip">When applying the chain rule, always work from the outside function in.</div>
+
+  <h3>Common Derivatives</h3>
+  <ul>
+    <li>d/dx [sin x] = cos x</li>
+    <li>d/dx [cos x] = -sin x</li>
+    <li>d/dx [eˣ] = eˣ</li>
+    <li>d/dx [ln x] = 1/x</li>
+    <li>d/dx [tan x] = sec²x</li>
+  </ul>
+
+  <!-- SECTION 3: INTEGRALS -->
+  <h2>3. Integration</h2>
+  <p>Integration is the reverse of differentiation. A <strong>definite integral</strong> computes the area under a curve between two points; an <strong>indefinite integral</strong> finds the family of antiderivatives.</p>
+
+  <div class="formula">∫ f(x) dx = F(x) + C</div>
+
+  <h3>Integration Rules</h3>
+  <ul>
+    <li><strong>Power Rule:</strong> ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C &nbsp; (n ≠ -1)</li>
+    <li><strong>Constant:</strong> ∫ k dx = kx + C</li>
+    <li><strong>Sum Rule:</strong> ∫ [f + g] dx = ∫f dx + ∫g dx</li>
+    <li>∫ eˣ dx = eˣ + C</li>
+    <li>∫ 1/x dx = ln|x| + C</li>
+  </ul>
+
+  <div class="example">
+    <div class="example-title">📝 Example 3 — Definite Integral</div>
+    <p>Evaluate: ∫₀² x² dx</p>
+    <p>= [x³/3]₀²</p>
+    <p>= (8/3) - (0/3) = <strong>8/3 ≈ 2.67</strong></p>
+  </div>
+
+  <h2>4. Fundamental Theorem of Calculus</h2>
+  <p>This theorem connects differentiation and integration — showing they are inverse operations.</p>
+
+  <div class="formula">d/dx [∫ₐˣ f(t) dt] = f(x)</div>
+
+  <p>If F is an antiderivative of f, then:</p>
+  <div class="formula">∫ₐᵇ f(x) dx = F(b) - F(a)</div>
+
+  <div class="tip">Memorise the differentiation rules first. Integration rules follow naturally as their inverses.</div>
+
+  <hr style="margin:48px 0;border-color:#e0e0e0;">
+  <p style="font-size:0.82rem;color:#999;text-align:center;">StudyHub · Mathematics · Calculus Notes · Free Study Resource</p>
+</div>
+</body>
+</html>

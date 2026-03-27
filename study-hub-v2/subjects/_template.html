@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subject — StudyHub</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+
+<!--
+  ╔════════════════════════════════════════════════════════════════╗
+  ║  HOW TO ADD A NEW SUBJECT — READ THIS BEFORE EDITING          ║
+  ║                                                                ║
+  ║  1. Copy THIS file (e.g. copy maths.html → history.html)      ║
+  ║  2. Change SUBJECT_ID below to match your subject id           ║
+  ║     e.g.  const SUBJECT_ID = "history";                        ║
+  ║  3. Make sure your subject exists in js/content.js SUBJECTS    ║
+  ║  4. Put your files in: materials/history/                      ║
+  ║  5. Register each file in content.js under that subject        ║
+  ║  That's it! The rest builds itself automatically.              ║
+  ╚════════════════════════════════════════════════════════════════╝
+-->
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-brand"><div class="nav-logo">📚</div>Study<span>Hub</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">🏠 Home</a></li>
+      <li><a href="../subjects.html" class="active">📚 Subjects</a></li>
+      <li><a href="../downloads.html">⬇ Downloads</a></li>
+      <li><a href="../updates.html">🔔 Updates</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap"><span class="search-icon">🔍</span>
+        <input type="search" id="globalSearch" class="search-input" placeholder="Search…" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="auth-badge" style="display:none"><span class="dot"></span><span>Logged in</span>
+        <button data-logout style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:.8rem;padding:0 4px">Sign out</button>
+      </div>
+      <button class="dark-toggle icon-btn">🌙</button>
+      <button class="icon-btn" id="menuToggle">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="breadcrumb" style="margin-top:22px">
+      <a href="../index.html">Home</a><span>/</span>
+      <a href="../subjects.html">Subjects</a><span>/</span>
+      <span id="bcrName">…</span>
+    </div>
+
+    <!-- Subject hero -->
+    <div class="subj-hero">
+      <div class="subj-hero-inner">
+        <div class="subj-hero-icon" id="heroIcon"></div>
+        <div>
+          <h1 id="heroTitle">…</h1>
+          <p id="heroDesc" style="margin-top:6px;max-width:540px"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-banner">
+      <span>💡</span>
+      <span>Click any card to <strong>read online</strong>. Use the Download button to save the file.</span>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+      <button class="filter-btn" onclick="setFilter('pdf',this)">📄 PDF</button>
+      <button class="filter-btn" onclick="setFilter('html',this)">🌐 HTML</button>
+      <button class="filter-btn" onclick="setFilter('docx',this)">📝 DOCX</button>
+    </div>
+
+    <div class="mat-grid" id="matGrid"></div>
+    <div class="empty" id="emptyState" style="display:none">
+      <span class="empty-icon">📭</span>
+      <p>No materials of this type yet.</p>
+    </div>
+  </div>
+</main>
+
+<footer><div class="container">
+  <div class="footer-inner">
+    <div class="footer-brand">Study<span>Hub</span></div>
+    <div class="footer-links"><a href="../index.html">Home</a><a href="../subjects.html">Subjects</a><a href="../downloads.html">Downloads</a></div>
+  </div>
+  <p class="footer-copy">© 2025 StudyHub</p>
+</div></footer>
+<button id="scrollTop">↑</button>
+
+<script src="../js/content.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  requireAuth();
+
+  // ── ⬇ CHANGE THIS LINE to match your subject id in content.js ────────────
+  const SUBJECT_ID = "REPLACE_ME";
+  // ─────────────────────────────────────────────────────────────────────────
+
+  const subject = getSubjectById(SUBJECT_ID);
+
+  if (!subject) {
+    document.querySelector("main").innerHTML =
+      `<div class="container empty"><span class="empty-icon">❌</span>
+       <p>Subject "<b>${SUBJECT_ID}</b>" not found.<br>
+       Check that this id exists in js/content.js → SUBJECTS array.</p></div>`;
+  } else {
+    // Page meta
+    document.title = `${subject.name} — StudyHub`;
+
+    // Breadcrumb + hero
+    document.getElementById("bcrName").textContent  = subject.name;
+    document.getElementById("heroTitle").textContent = `${subject.icon} ${subject.name}`;
+    document.getElementById("heroDesc").textContent  = subject.description;
+    const iconEl = document.getElementById("heroIcon");
+    iconEl.textContent   = subject.icon;
+    iconEl.style.background = subject.color + "22";
+
+    // Enrich materials with subject info
+    const mats = subject.materials.map(m => ({
+      ...m, subjectId: subject.id, subjectName: subject.name,
+      subjectColor: subject.color, subjectIcon: subject.icon
+    }));
+
+    let curFilter = "all";
+    function setFilter(type, btn) {
+      curFilter = type;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+    window.setFilter = setFilter;
+
+    function render() {
+      const list = curFilter === "all" ? mats : mats.filter(m => m.type === curFilter);
+      const g = document.getElementById("matGrid");
+      const e = document.getElementById("emptyState");
+      if (!list.length) { g.innerHTML = ""; e.style.display = "block"; }
+      else { e.style.display = "none"; g.innerHTML = list.map((m,i) => renderMaterialCard(m, i*80)).join(""); setTimeout(initAnims,60); }
+    }
+    render();
+  }
+</script>
+</body>
+</html>
