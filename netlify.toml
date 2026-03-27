@@ -1,0 +1,27 @@
+[build]
+  publish = "study-hub-v2"
+
+[[redirects]]
+  from = "/view"
+  to = "/viewer.html"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/materials/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+    # Allow PDF embedding in iframes
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "*.pdf"
+  [headers.values]
+    Content-Type = "application/pdf"
+    Content-Disposition = "inline"
